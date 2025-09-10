@@ -1,5 +1,4 @@
 import {} from 'react';
-import Logo from './ui/Logo';
 import { Facebook, Instagram } from 'lucide-react';
 
 const shop = ['Menu', 'Muramoney', 'Sign in', 'Create account'];
