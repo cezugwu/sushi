@@ -52,7 +52,7 @@ const Header = () => {
        
             <div className='fixed top-0 w-full z-50 bg-black'>
                 <div className='h-9 w-full bg-linear-65 from-purple-500 to-pink-500'>
-                    <div ref={movingRef} className={`${scrollY >= windowW && 'moving'} w-full whitespace-nowrap flex gap-1 items-center justify-center fixed right-0 h-9 font-medium`}>
+                    <div ref={movingRef} className={`${(scrollY + 100) >= windowW && 'moving'} w-full whitespace-nowrap flex gap-1 items-center justify-center fixed right-0 h-9 font-medium`}>
                         <span className="flex-shrink-0">Delivery and pickup everyday 10:00 am - 02:00 am |</span>
                         <Phone className="flex-shrink-0 rotate rotate0" /> 
                         <span className="flex-shrink-0" >+234 90 63097244</span>
