@@ -158,5 +158,31 @@
     align-items: center;
 }
 
+.sliders {
+    position: absolute;
+    bottom: -50px;
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    width: 100%;
+    overflow: auto;
+    padding: 10px 20px;
+    user-select: none;
+}
+
+.sliders::-webkit-scrollbar {
+    display: none;
+}
+
+.sliders .items {
+    min-width: fit-content;
+    display: flex;
+    justify-content: center;
+    justify-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
 
 

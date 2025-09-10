@@ -20,13 +20,6 @@ const App = () => {
         <Category />
         <About />
         <Footer />
-
-        <div className='mt-20'>
-          <div className='sliders'>
-            <div className="items items1"></div>
-            <div className="items items2"></div>
-          </div>
-        </div>
       </div>
     </>
   );

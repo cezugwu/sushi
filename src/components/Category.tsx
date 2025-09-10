@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 
 const category = [
-  { title: "Sushi", image: "../src/assets/9.png" },
-  { title: "Salami", image: "../src/assets/9.png" },
-  { title: "Poke Bowl", image: "../src/assets/9.png" },
-  { title: "Sandwich", image: "../src/assets/9.png" },
-  { title: "Burger", image: "../src/assets/9.png" },
-  { title: "Pizza", image: "../src/assets/9.png" },
-  { title: "Tacos", image: "../src/assets/9.png" },
-  { title: "Ramen", image: "../src/assets/9.png" },
-  { title: "Salad", image: "../src/assets/9.png" },
-  { title: "Smoothie", image: "../src/assets/9.png" }
+  { title: "Sushi", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Salami", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Poke Bowl", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Sandwich", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Burger", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Pizza", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Tacos", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Ramen", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Salad", image: "https://cezugwu.github.io/sushi/9.png" },
+  { title: "Smoothie", image: "https://cezugwu.github.io/sushi/9.png" }
 ];
 
 const Category = () => {
@@ -80,7 +80,7 @@ const Category = () => {
             </div>
             <div className='px-4'>
                 <div className='relative overflow-hidden mt-20'>
-                    <img src="../src/assets/3.jpg" className='w-full h-[400px] md:h-[300px] object-cover rounded-2xl brightness-50' />
+                    <img src="https://cezugwu.github.io/sushi/3.jpg" className='w-full h-[400px] md:h-[300px] object-cover rounded-2xl brightness-50' />
                     <div className='absolute top-1/2 -translate-y-1/2 md:left-1/2 px-4 text-[1.15em] font-semibold tracking-[1px] space-y-4'>
                         <div>ORDER, LEVEL US YOUR STATUS & GET MURAMONEY AS CASHBACK</div>
                         <div className='w-fit px-3 py-2 rounded-4xl font-bold text-[0.85em] bg-slate-200 text-pink-600 cursor-pointer select-none

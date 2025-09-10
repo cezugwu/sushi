@@ -3,16 +3,16 @@ import {} from 'react';
 
 const most = 
 [
-  { "title": "Philadelphia with cucumber", "price": 4200, "img": "../src/assets/4.jpg" },
-  { "title": "Spicy tuna roll", "price": 3800, "img": "../src/assets/3.jpg" },
-  { "title": "California roll", "price": 4000, "img": "../src/assets/6.jpg" },
-  { "title": "Dragon roll", "price": 4500, "img": "../src/assets/4.jpg" },
-  { "title": "Salmon avocado roll", "price": 3900, "img": "../src/assets/3.jpg" },
-  { "title": "Shrimp tempura roll", "price": 4600, "img": "../src/assets/6.jpg" },
-  { "title": "Eel cucumber roll", "price": 4700, "img": "../src/assets/4.jpg" },
-  { "title": "Rainbow roll", "price": 5000, "img": "../src/assets/3.jpg" },
-  { "title": "Veggie roll", "price": 3500, "img": "../src/assets/6.jpg" },
-  { "title": "Crispy crab roll", "price": 4300, "img": "../src/assets/4.jpg" }
+  { "title": "Philadelphia with cucumber", "price": 4200, "img": "https://cezugwu.github.io/sushi/4.jpg" },
+  { "title": "Spicy tuna roll", "price": 3800, "img": "https://cezugwu.github.io/sushi/3.jpg" },
+  { "title": "California roll", "price": 4000, "img": "https://cezugwu.github.io/sushi/6.jpg" },
+  { "title": "Dragon roll", "price": 4500, "img": "https://cezugwu.github.io/sushi/4.jpg" },
+  { "title": "Salmon avocado roll", "price": 3900, "img": "https://cezugwu.github.io/sushi/3.jpg" },
+  { "title": "Shrimp tempura roll", "price": 4600, "img": "https://cezugwu.github.io/sushi/6.jpg" },
+  { "title": "Eel cucumber roll", "price": 4700, "img": "https://cezugwu.github.io/sushi/4.jpg" },
+  { "title": "Rainbow roll", "price": 5000, "img": "https://cezugwu.github.io/sushi/3.jpg" },
+  { "title": "Veggie roll", "price": 3500, "img": "https://cezugwu.github.io/sushi/6.jpg" },
+  { "title": "Crispy crab roll", "price": 4300, "img": "https://cezugwu.github.io/sushi/4.jpg" }
 ]
 
 
@@ -23,7 +23,7 @@ const Wanted = () => {
             <div className='h-fit flex flex-col lg:flex-row gap-4'>
                 <div className='lg:sticky top-[100px] h-[500px] md:h-[400px] w-[100%] lg:w-[45%] lg:h-[84vh] border rounded-4xl border-slate-200
                 flex flex-col md:flex-row lg:flex-col'>
-                    <img src="../src/assets/3.jpg" className='md:w-[60%] lg:w-[100%] h-[80%] md:h-full lg:h-[80%] object-cover rounded-t-4xl md:rounded-b-4xl lg:rounded-b-none' />
+                    <img src="https://cezugwu.github.io/sushi/3.jpg" className='md:w-[60%] lg:w-[100%] h-[80%] md:h-full lg:h-[80%] object-cover rounded-t-4xl md:rounded-b-4xl lg:rounded-b-none' />
                     <div className='w-full h-[20%] md:h-full lg:h-[20%] flex flex-col justify-center uppercase my-4 space-y-4 px-4'>
                         <div className='text-[17px] tracking-[1.5px] font-semibold'>CHECK OUT OUR MOST POPULAR PRODUCTS</div>
                         <div className='w-fit px-3 py-2 rounded-4xl font-bold text-[0.85em] bg-slate-200 text-pink-600 cursor-pointer select-none

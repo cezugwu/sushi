@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../Hero.css';
 import { Bitcoin, ChevronLeft, ChevronRight, FishSymbol, Phone, TruckElectric } from 'lucide-react';
 
@@ -30,71 +30,40 @@ const Hero = () => {
         setItemActive((prev) => (prev - 1 + 3) % 3)
     };
 
-    const [x, setX] = useState(10);
-    const [isDragging, setIsDragging] = useState(false);
-    const [startMouseX, setStartMouseX] = useState(0);
-    const [widthX, setWidthX] = useState(0);
+const [isDown, setIsDown] = useState(false);
+    const ref = useRef<HTMLDivElement | null>(null);
+    const startX = useRef(0);
+    const scrollLeft = useRef(0);
 
-    useEffect(() => {
-        const item = document.getElementById('more')
-        item && setWidthX(item?.scrollWidth)
-
-        const reset = () => {
-            setX(10);
-        }
-        window.addEventListener('resize', reset);
-    }, [])
-
-    const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-        setIsDragging(true);
-        setStartMouseX(e.clientX - x);
-    };
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!isDragging) return;
-
-        if (widthX > window.innerWidth) {
-            let newX = e.clientX - startMouseX;
-
-            const maxDrag = window.innerWidth - widthX-20; 
-
-            if (newX > 0) newX = 10;
-            if (newX < maxDrag) newX = maxDrag;
-
-            setX(newX);
+    const mouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+        setIsDown(true);
+        if (ref.current) {
+        startX.current = e.pageX - ref.current.offsetLeft;
+        scrollLeft.current = ref.current.scrollLeft;
         }
     };
 
-    const handleMouseUp = () => setIsDragging(false);
+    const mouseLeave = () => setIsDown(false);
+    const mouseUp = () => setIsDown(false);
 
-    const handleMouseUpOrLeave = () => {setIsDragging(false);};
+    const mouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!isDown) return;
+        e.preventDefault();
 
-    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        setIsDragging(true);
-        setStartMouseX(e.touches[0].clientX - x);
-    };
-
-    const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-        if (!isDragging) return;
-        if (widthX > window.innerWidth) {
-            let newX = e.touches[0].clientX - startMouseX;
-
-            const maxDrag = window.innerWidth - widthX-20; 
-
-            if (newX > 0) newX = 10;
-            if (newX < maxDrag) newX = maxDrag;
-
-            setX(newX);
+        if (ref.current) {
+        const x = e.pageX - ref.current.offsetLeft;
+        const walk = x - startX.current;
+        console.log(walk)
+        ref.current.scrollLeft = (scrollLeft.current - walk);
         }
     };
-
-    const handleTouchEnd = () => setIsDragging(false);
+    
 
     return(
         <div className='slider'>
             <div className='list'>
                 <div className='item active'>
-                    <img src="../src/assets/3.jpg" alt="" />
+                    <img src="https://cezugwu.github.io/sushi/3.jpg" alt="" />
                     <div className="content">
                         <h2>The best sushi delivery</h2>
                         <h2>in Yerevan</h2>
@@ -102,7 +71,7 @@ const Hero = () => {
                     </div>
                 </div>
                 <div className='item'>
-                    <img src="../src/assets/4.jpg" alt="" />
+                    <img src="https://cezugwu.github.io/sushi/4.jpg" alt="" />
                     <div className="content">
                         <h2>Enjoy 5% Off! Mon–Fri | 2–5 PM | </h2>
                         <h2>All Menu Items</h2>
@@ -110,7 +79,7 @@ const Hero = () => {
                     </div>
                 </div>
                 <div className='item'>
-                    <img src="../src/assets/6.jpg" alt="" />
+                    <img src="https://cezugwu.github.io/sushi/6.jpg" alt="" />
                     <div className="content">
                         <h2>Freshly rolled,</h2>
                         <h2>freshly delivered.</h2>
@@ -124,20 +93,18 @@ const Hero = () => {
                 <button onClick={nextSlide}><ChevronRight /></button>
             </div>
 
-            <div className='more' id='more'   
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUp}
-                onMouseLeave={handleMouseUpOrLeave}
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-                onTouchCancel={handleTouchEnd}>
-                <div className="item"style={{ transform: `translateX(${x}px)` }}><FishSymbol />Always fresh</div>
-                <div className="item"style={{ transform: `translateX(${x}px)` }}><TruckElectric />fast delivery</div>
-                <div className="item"style={{ transform: `translateX(${x}px)` }}><Bitcoin />secure payment</div>
-                <div className="item"style={{ transform: `translateX(${x}px)` }}><Phone />support center</div>
+            <div ref={ref} 
+            onMouseDown={mouseDown}
+            onMouseMove={mouseMove}
+            onMouseLeave={mouseLeave}
+            onMouseUp={mouseUp}
+            className={`${isDown ? 'cursor-grabbing' : 'cursor-grab'} sliders`}>
+                <div className="items"><FishSymbol />Always fresh</div>
+                <div className="items"><TruckElectric />fast delivery</div>
+                <div className="items"><Bitcoin />secure payment</div>
+                <div className="items"><Phone />support center</div>
             </div>
+
         </div>
     );
 }

@@ -83,7 +83,7 @@ const About = () => {
                             <div className='space-y-4'>
                             {
                                 content.map((item, index) => 
-                                    <div ref={(el) => {refs.current[index] = el as HTMLDivElement | null;}}
+                                    <div key={index} ref={(el) => {refs.current[index] = el as HTMLDivElement | null;}}
                                     className="relative border border-slate-600 rounded-[10px] w-[100%] h-12 px-4 transition-all duration-[800ms] delay-100 overflow-hidden group hover:border-slate-200"
                                     style={{ height: open[index] ? `${x[index]}px` : '' }}
                                     onClick={() => toggleOpen(index)}>
@@ -107,7 +107,7 @@ const About = () => {
                         <div className='space-y-4'>
                         {
                             content0.map((item, index) => 
-                                <div ref={(el) => {refs0.current[index] = el as HTMLDivElement | null;}}
+                                <div key={index} ref={(el) => {refs0.current[index] = el as HTMLDivElement | null;}}
                                 className="relative border border-slate-600 rounded-[10px] w-[100%] h-12 px-4 transition-all duration-[800ms] delay-100 overflow-hidden group hover:border-slate-200"
                                 style={{ height: open0[index] ? `${x0[index]}px` : '' }}
                                 onClick={() => toggleOpen0(index)}>
